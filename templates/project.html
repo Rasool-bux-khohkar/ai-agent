@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ project_name }} - AI Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Project: {{ project_name }}</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack">
+                    {% for category, message in messages %}
+                        <div class="status-card {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="status-card {{ status_type }}">
+            {{ log }}
+        </div>
+
+        {% if project_url %}
+            <div class="project-link-box">
+                <span class="label">Open project:</span>
+                <a href="{{ project_url }}" target="_blank" rel="noopener noreferrer">{{ project_url }}</a>
+            </div>
+        {% endif %}
+
+        <h2>Update Project</h2>
+        <form method="POST" class="main-form">
+            <textarea name="modification" placeholder="Describe the feature or fix you want to apply" rows="5"></textarea>
+            <button type="submit">Apply Change</button>
+        </form>
+
+        <a class="back-link" href="{{ url_for('index') }}">Back to Home</a>
+    </div>
+</body>
+</html>

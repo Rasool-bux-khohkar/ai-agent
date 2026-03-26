@@ -1,0 +1,8 @@
+# Install the AI agent app dependencies with: pip install -r requirements.txt
+
+fastapi
+uvicorn
+jinja2
+google-genai
+chromadb
+sentence-transformers
